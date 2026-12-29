@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kraków tourist tax – Old Town Vistula</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f5f9;color:#0f172a}
+.top{background:#0f766e;color:#fff;padding:18px 18px 46px}
+.top .b{font-size:13px;opacity:.85;letter-spacing:.04em;text-transform:uppercase}
+.top h1{margin:6px 0 0;font-size:22px}
+.lang{float:right;position:relative;z-index:2;margin:-8px -6px 0 0;font-size:14px}.lang button{background:none;border:0;color:#fff;opacity:.65;font-size:14px;cursor:pointer;min-width:40px;min-height:40px;padding:0 6px}.lang button.on{opacity:1;font-weight:700;text-decoration:underline}
+.card{background:#fff;margin:-30px 14px 14px;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);max-width:520px}
+@media(min-width:560px){.card{margin-left:auto;margin-right:auto}}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:15px}
+.row span:first-child{color:#64748b;white-space:nowrap}.row span:last-child{text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:15px}
+.tot b{font-size:26px}
+.note{font-size:13px;color:#475569;margin:12px 0 0;line-height:1.45}
+label{display:block;font-size:13px;color:#475569;margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff;color:#0f172a}
+input.bad,select.bad{border-color:#dc2626}
+.g2{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-size:17px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.6}
+.small{font-size:12px;color:#94a3b8;text-align:center;margin:10px 0 0}
+.err{color:#b91c1c;font-size:14px;margin-top:10px}
+.ok{background:#dcfce7;border-radius:12px;padding:14px;margin-bottom:12px;color:#166534}
+.ok b{font-size:18px;display:block}
+.h{font-weight:700;margin-bottom:6px}
+.dl{display:block;width:100%;text-align:center;margin-top:12px;color:#0f766e;font-weight:600;background:#fff;border:1px solid #0f766e;border-radius:12px;padding:12px;font-size:16px;cursor:pointer}
+.foot{font-size:12px;color:#94a3b8;text-align:center;padding:0 20px 24px;line-height:1.5}
+.center{text-align:center;color:#64748b;padding:20px 0}
+.saved{margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:10px;padding:12px;font-size:14px}.saved a{color:#0f766e}
+.rodo{margin-top:14px;font-size:12px;color:#64748b}.rodo summary{cursor:pointer;color:#475569}.rodo p{line-height:1.45;margin:6px 0 0}
+@media print{body{background:#fff}.top{background:#fff;color:#000;padding:0 0 10px;border-bottom:2px solid #0f766e}.lang,.dl,.small,.noprint{display:none}.card{box-shadow:none;margin:10px 0;padding:0}.ok{border:1px solid #16a34a}}
+</style></head><body>
+<div class="top"><div class="lang" id="lang"></div>
+<div class="b">Old Town Vistula Premium Apartments</div><h1 id="title">Kraków tourist tax</h1></div>
+<div class="card" id="app"><div class="center">…</div></div>
+<div class="foot">Old Town Vistula Premium Apartments Sp. z o.o. · ul. Limanowskiego 4/4a, 30-534 Kraków · NIP 6793324449 · biuro@oldtownvistula.pl</div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbw6SSM6aWlsR-druWOoRgJilY_94QHFzBsev-sSnWrrOQhB6KontpubGq6HZcsSrrFx/exec';
+const T=(new URLSearchParams(location.search).get('t')||'').toLowerCase();
+const L={
+en:{saved:'Address saved',change:'change',title:'Kraków tourist tax',guest:'Guest',apt:'Apartment',bk:'Booking',stay:'Stay',nights:'Taxable nights',from:'from 01.01.2027',guests:'Guests',per:'PLN / night',topay:'To pay',
+ info:'The City of Kraków charges a tourist tax of 5 PLN per person per night. We are required by law to collect it and to record the home address of the person paying.',
+ street:'Street and number',zip:'Postcode',city:'City',country:'Country',choose:'Choose…',pay:'Pay {k} PLN by card →',secure:'Secure card payment by SumUp · Apple Pay · Google Pay',
+ req:'Please fill in street, city and country.',paid:'Payment received',conf:'Confirmation of payment – Kraków tourist tax (opłata miejscowa)',no:'No.',addr:'Address',prop:'Property',rate:'Rate',paidl:'Paid',
+ guestsN:'guests',dl:'Download PDF / print',keep:'Keep this page – the link stays valid.',checking:'Checking payment…',nf:'This payment link is not valid. Please contact us: biuro@oldtownvistula.pl',
+ inactive:'This payment link is no longer active. Please contact us: biuro@oldtownvistula.pl',fail:'Something went wrong. Please try again in a moment.',wait:'Redirecting to payment…'},
+pl:{saved:'Adres zapisany',change:'zmień',title:'Opłata miejscowa – Kraków',guest:'Gość',apt:'Apartament',bk:'Rezerwacja',stay:'Pobyt',nights:'Noce płatne',from:'od 01.01.2027',guests:'Osoby',per:'zł / noc',topay:'Do zapłaty',
+ info:'Miasto Kraków pobiera opłatę miejscową w wysokości 5 zł za osobę za noc. Mamy ustawowy obowiązek ją pobrać i zapisać adres zamieszkania osoby płacącej.',
+ street:'Ulica i numer',zip:'Kod pocztowy',city:'Miejscowość',country:'Kraj',choose:'Wybierz…',pay:'Zapłać {k} zł kartą →',secure:'Bezpieczna płatność kartą przez SumUp · Apple Pay · Google Pay',
+ req:'Uzupełnij ulicę, miejscowość i kraj.',paid:'Płatność przyjęta',conf:'Potwierdzenie uiszczenia opłaty miejscowej – Kraków',no:'Nr',addr:'Adres',prop:'Obiekt',rate:'Stawka',paidl:'Zapłacono',
+ guestsN:'os.',dl:'Pobierz PDF / drukuj',keep:'Zachowaj tę stronę – link pozostaje aktywny.',checking:'Sprawdzam płatność…',nf:'Ten link do płatności jest nieprawidłowy. Skontaktuj się z nami: biuro@oldtownvistula.pl',
+ inactive:'Ten link do płatności jest nieaktywny. Skontaktuj się z nami: biuro@oldtownvistula.pl',fail:'Coś poszło nie tak. Spróbuj ponownie za chwilę.',wait:'Przekierowuję do płatności…'},
+de:{saved:'Adresse gespeichert',change:'ändern',title:'Kurtaxe Krakau',guest:'Gast',apt:'Apartment',bk:'Buchung',stay:'Aufenthalt',nights:'Steuerpflichtige Nächte',from:'ab 01.01.2027',guests:'Gäste',per:'PLN / Nacht',topay:'Zu zahlen',
+ info:'Die Stadt Krakau erhebt eine Kurtaxe von 5 PLN pro Person und Nacht. Wir sind gesetzlich verpflichtet, sie einzuziehen und die Wohnadresse der zahlenden Person zu erfassen.',
+ street:'Straße und Hausnummer',zip:'Postleitzahl',city:'Ort',country:'Land',choose:'Bitte wählen…',pay:'{k} PLN mit Karte zahlen →',secure:'Sichere Kartenzahlung über SumUp · Apple Pay · Google Pay',
+ req:'Bitte Straße, Ort und Land ausfüllen.',paid:'Zahlung eingegangen',conf:'Zahlungsbestätigung – Kurtaxe Krakau (opłata miejscowa)',no:'Nr.',addr:'Adresse',prop:'Unterkunft',rate:'Satz',paidl:'Bezahlt',
+ guestsN:'Gäste',dl:'PDF herunterladen / drucken',keep:'Bewahren Sie diese Seite auf – der Link bleibt gültig.',checking:'Zahlung wird geprüft…',nf:'Dieser Zahlungslink ist ungültig. Bitte kontaktieren Sie uns: biuro@oldtownvistula.pl',
+ inactive:'Dieser Zahlungslink ist nicht mehr aktiv. Bitte kontaktieren Sie uns: biuro@oldtownvistula.pl',fail:'Etwas ist schiefgelaufen. Bitte versuchen Sie es gleich noch einmal.',wait:'Weiterleitung zur Zahlung…'},
+uk:{saved:'Адресу збережено',change:'змінити',title:'Туристичний збір у Кракові',guest:'Гість',apt:'Апартаменти',bk:'Бронювання',stay:'Перебування',nights:'Ночі до оплати',from:'з 01.01.2027',guests:'Гості',per:'зл / ніч',topay:'До сплати',
+ info:'Місто Краків стягує туристичний збір 5 зл за особу за ніч. Ми зобовʼязані за законом стягнути його та записати адресу проживання платника.',
+ street:'Вулиця та номер',zip:'Поштовий індекс',city:'Місто',country:'Країна',choose:'Оберіть…',pay:'Сплатити {k} зл карткою →',secure:'Безпечна оплата карткою через SumUp · Apple Pay · Google Pay',
+ req:'Заповніть вулицю, місто та країну.',paid:'Оплату отримано',conf:'Підтвердження сплати туристичного збору – Краків (opłata miejscowa)',no:'№',addr:'Адреса',prop:'Обʼєкт',rate:'Ставка',paidl:'Сплачено',
+ guestsN:'ос.',dl:'Завантажити PDF / друк',keep:'Збережіть цю сторінку – посилання залишається дійсним.',checking:'Перевіряємо оплату…',nf:'Це посилання недійсне. Звʼяжіться з нами: biuro@oldtownvistula.pl',
+ inactive:'Це посилання більше не активне. Звʼяжіться з нами: biuro@oldtownvistula.pl',fail:'Щось пішло не так. Спробуйте ще раз за хвилину.',wait:'Переходимо до оплати…'}};
+const RODO={"en": ["Personal data (GDPR)", "Controller: Old Town Vistula Premium Apartments Sp. z o.o., ul. Limanowskiego 4/4a, 30-534 Kraków, biuro@oldtownvistula.pl. We process your name, address and stay details to collect the Kraków tourist tax and keep the register required by the Polish Act on Local Taxes and Fees (Art. 6(1)(c) GDPR). Providing the address is a legal requirement. Recipients: Google (data hosting), SumUp (card payment) and the tax authority on request. We keep the data for 5 years from the end of the year of payment. You have the right to access and rectify your data, to restrict processing and to lodge a complaint with the President of the Personal Data Protection Office (UODO)."], "pl": ["Dane osobowe (RODO)", "Administrator: Old Town Vistula Premium Apartments Sp. z o.o., ul. Limanowskiego 4/4a, 30-534 Kraków, biuro@oldtownvistula.pl. Przetwarzamy imię, nazwisko, adres i dane pobytu w celu pobrania opłaty miejscowej i prowadzenia rejestru wymaganego ustawą o podatkach i opłatach lokalnych (art. 6 ust. 1 lit. c RODO). Podanie adresu jest wymogiem ustawowym. Odbiorcy: Google (hosting danych), SumUp (płatność kartą), organ podatkowy na żądanie. Dane przechowujemy 5 lat od końca roku, w którym pobrano opłatę. Masz prawo dostępu do danych, ich sprostowania, ograniczenia przetwarzania oraz skargi do Prezesa UODO."], "de": ["Personenbezogene Daten (DSGVO)", "Verantwortlicher: Old Town Vistula Premium Apartments Sp. z o.o., ul. Limanowskiego 4/4a, 30-534 Kraków, biuro@oldtownvistula.pl. Wir verarbeiten Name, Adresse und Aufenthaltsdaten zur Erhebung der Krakauer Kurtaxe und zur Führung des gesetzlich vorgeschriebenen Registers (Art. 6 Abs. 1 lit. c DSGVO). Die Angabe der Adresse ist gesetzlich vorgeschrieben. Empfänger: Google (Datenhosting), SumUp (Kartenzahlung) und auf Anfrage die Steuerbehörde. Wir speichern die Daten 5 Jahre ab Ende des Zahlungsjahres. Sie haben das Recht auf Auskunft, Berichtigung, Einschränkung der Verarbeitung und Beschwerde beim Präsidenten des polnischen Datenschutzamts (UODO)."], "uk": ["Персональні дані (GDPR)", "Контролер: Old Town Vistula Premium Apartments Sp. z o.o., ul. Limanowskiego 4/4a, 30-534 Kraków, biuro@oldtownvistula.pl. Ми обробляємо ім'я, прізвище, адресу та дані перебування для стягнення туристичного збору та ведення реєстру, передбаченого польським законом про місцеві податки і збори (ст. 6(1)(c) GDPR). Надання адреси є вимогою закону. Одержувачі: Google (хостинг даних), SumUp (оплата карткою), податковий орган на запит. Ми зберігаємо дані 5 років від кінця року оплати. Ви маєте право на доступ до даних, їх виправлення, обмеження обробки та скаргу до Голови UODO."]};
+const CC='AF AL DZ AD AO AR AM AU AT AZ BS BH BD BY BE BZ BJ BT BO BA BW BR BN BG BF BI KH CM CA CV CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KR KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MR MU MX MD MC MN ME MA MZ MM NA NP NL NZ NI NE NG MK NO OM PK PA PG PY PE PH PL PT PR QA RO RU RW SA SN RS SG SK SI SO ZA ES LK SD SR SE CH SY TW TJ TZ TH TG TT TN TR TM UG UA AE GB US UY UZ VE VN YE ZM ZW XK'.split(' ');
+let lang=(()=>{const q=new URLSearchParams(location.search).get('l');if(L[q])return q;const n=(navigator.language||'en').slice(0,2).toLowerCase();return n==='pl'?'pl':n==='de'?'de':(n==='uk'||n==='ru')?'uk':'en';})();
+let D=null,form={ulica:'',kod:'',miasto:'',kraj:''},busy=false,err='',polls=0,editAddr=false;
+const t=k=>L[lang][k];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fd=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}.${m[2]}.${m[1]}`:esc(s);};
+const money=v=>(+v||0).toFixed(2).replace('.',',');
+function countries(){let dn=null,en=null;try{dn=new Intl.DisplayNames([lang],{type:'region'});en=new Intl.DisplayNames(['en'],{type:'region'});}catch(e){}
+  return CC.map(c=>({v:en?en.of(c):c,n:dn?dn.of(c):c})).sort((a,b)=>a.n.localeCompare(b.n,lang));}
+function setLang(l){lang=l;document.documentElement.lang=l;render();}
+async function load(){
+  if(!/^[0-9a-f]{24}$/.test(T)){D={error:'notfound'};return render();}
+  try{const r=await fetch(API+'?action=payInfo&t='+T,{cache:'no-store'});D=await r.json();}catch(e){D={error:'fail'};}
+  render();
+  if(D&&D.ok&&D.status==='OPEN'&&D.addrSaved&&polls<4){polls++;setTimeout(load,4000);}
+}
+function upd(k,v){form[k]=v;}
+async function go(){
+  form.ulica=form.ulica.trim();form.miasto=form.miasto.trim();form.kod=form.kod.trim();
+  const useSaved=D.addrSaved&&!editAddr;
+  if(!useSaved&&(!form.ulica||!form.miasto||!form.kraj)){err=t('req');return render();}
+  busy=true;err='';render();
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'payGo',t:T,...(useSaved?{}:form)})});
+    const d=await r.json();
+    if(d.url){location.href=d.url;return;}
+    if(d.paid){busy=false;polls=0;return load();}
+    err=d.error==='address'?t('req'):d.error==='inactive'?t('inactive'):t('fail');
+  }catch(e){err=t('fail');}
+  busy=false;render();
+}
+function render(){
+  document.getElementById('lang').innerHTML=['en','pl','de','uk'].map(l=>`<button class="${l===lang?'on':''}" onclick="setLang('${l}')">${l==='uk'?'UA':l.toUpperCase()}</button>`).join('');
+  document.getElementById('title').textContent=t('title');document.title=t('title')+' – Old Town Vistula';
+  const app=document.getElementById('app');
+  if(!D){app.innerHTML='<div class="center">…</div>';return;}
+  if(D.error){app.innerHTML=`<div class="center">${esc(D.error==='notfound'?t('nf'):t('fail'))}</div>`;return;}
+  if(D.status==='INACTIVE'){app.innerHTML=`<div class="center">${esc(t('inactive'))}</div>`;return;}
+  const stayRows=`<div class="row"><span>${t('guest')}</span><span>${esc(D.gosc)}</span></div>
+    <div class="row"><span>${D.status==='PAID'?t('prop'):t('apt')}</span><span>${esc(D.apt)}${D.status==='PAID'?', Kraków':''}</span></div>`;
+  if(D.status==='PAID'){
+    const ad=[D.miasto,D.kraj].filter(Boolean).map(esc).join(', ');
+    app.innerHTML=`<div class="ok"><b>✓ ${t('paid')}</b>${fd(D.paidAt)} ${esc(String(D.paidAt).slice(11,16))} · ${money(D.kwota)} PLN</div>
+      <div class="h">${t('conf')}</div>
+      <div class="row"><span>${t('no')}</span><span>${esc(D.nrPot)}</span></div>
+      ${stayRows}
+      ${ad?`<div class="row"><span>${t('addr')}</span><span>${ad}</span></div>`:''}
+      <div class="row"><span>${t('bk')}</span><span>${esc(D.kanal)} · ${esc(D.ref)}</span></div>
+      <div class="row"><span>${t('nights')}</span><span>${esc(D.noce)} (${fd(D.od<'2027-01-01'?'2027-01-01':D.od)} – ${fd(D.do)})</span></div>
+      <div class="row"><span>${t('rate')}</span><span>${D.rate} PLN × ${esc(D.osoby)} ${t('guestsN')}</span></div>
+      <div class="tot"><span>${t('paidl')}</span><b>${money(D.kwota)} PLN</b></div>
+      <button class="dl" onclick="print()">${t('dl')}</button>
+      <p class="small">${t('keep')}</p>`;
+    return;
+  }
+  const cs=countries();
+  app.innerHTML=`${stayRows}
+    <div class="row"><span>${t('bk')}</span><span>${esc(D.kanal)} · ${esc(D.ref)}</span></div>
+    <div class="row"><span>${t('stay')}</span><span>${fd(D.od)} → ${fd(D.do)}</span></div>
+    <div class="row"><span>${t('nights')}</span><span>${esc(D.noce)}${D.od<'2027-01-01'?` (${t('from')})`:''}</span></div>
+    <div class="row"><span>${t('guests')}</span><span>${esc(D.osoby)} × ${D.rate} ${t('per')}</span></div>
+    <div class="tot"><span>${t('topay')}</span><b>${money(D.kwota)} PLN</b></div>
+    <p class="note">${t('info')}</p>
+    ${D.addrSaved&&!editAddr?`<div class="saved">✓ ${t('saved')} (${esc([D.miasto,D.kraj].filter(Boolean).join(', '))}) · <a href="#" onclick="editAddr=true;render();return false">${t('change')}</a></div>`:`
+    <label>${t('street')}</label><input autocomplete="address-line1" maxlength="120" class="${err&&!form.ulica?'bad':''}" value="${esc(form.ulica)}" oninput="upd('ulica',this.value)">
+    <div class="g2"><div><label>${t('zip')}</label><input autocomplete="postal-code" maxlength="20" value="${esc(form.kod)}" oninput="upd('kod',this.value)"></div>
+    <div><label>${t('city')}</label><input autocomplete="address-level2" maxlength="120" class="${err&&!form.miasto?'bad':''}" value="${esc(form.miasto)}" oninput="upd('miasto',this.value)"></div></div>
+    <label>${t('country')}</label><select autocomplete="country-name" class="${err&&!form.kraj?'bad':''}" onchange="upd('kraj',this.value)"><option value="">${t('choose')}</option>${cs.map(o=>`<option value="${esc(o.v)}" ${o.v===form.kraj?'selected':''}>${esc(o.n)}</option>`).join('')}</select>`}
+    ${err?`<div class="err">${esc(err)}</div>`:''}
+    <button class="btn" ${busy?'disabled':''} onclick="go()">${busy?t('wait'):t('pay').replace('{k}',money(D.kwota))}</button>
+    <p class="small">${t('secure')}</p>
+    <details class="rodo"><summary>${RODO[lang][0]}</summary><p>${RODO[lang][1]}</p></details>`;
+}
+render();load();
+</script>
+</body></html>
