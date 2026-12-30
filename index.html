@@ -153,7 +153,7 @@ function guestForm(){
       ${addr}</div>`;}).join('');
 }
 function render(){
-  document.getElementById('lang').innerHTML=['en','pl','de','uk','ar'].map(l=>`<button class="${l===lang?'on':''}" onclick="setLang('${l}')">${l==='uk'?'UA':l.toUpperCase()}</button>`).join('');
+  document.getElementById('lang').innerHTML=['en','pl','de','uk','ar'].map(l=>`<button class="${l===lang?'on':''}" onclick="setLang('${l}')">${l==='uk'?'UA':l==='ar'?'العربية':l.toUpperCase()}</button>`).join('');
   document.getElementById('title').textContent=t('title');document.title=t('title')+' – Old Town Vistula';
   const app=document.getElementById('app');
   if(!D){app.innerHTML='<div class="center">…</div>';return;}
