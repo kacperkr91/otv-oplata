@@ -110,7 +110,7 @@ function blank(i){return{name:'',same:i>0,ulica:'',kod:'',miasto:'',kraj:''};}
 function ensureG(){const n=Math.max(1,+D.osoby||1);while(G.length<n)G.push(blank(G.length));G.length=n;}
 async function load(){
   if(!/^[0-9a-f]{24}$/.test(T)){D={error:'notfound'};return render();}
-  try{const r=await fetch(API+'?action=payInfo&t='+T,{cache:'no-store'});D=await r.json();}catch(e){D={error:'fail'};}
+  try{const r=await fetch(API+'?action=payInfo&t='+T+(window.__op?'':'&o=1'),{cache:'no-store'});window.__op=1;D=await r.json();}catch(e){D={error:'fail'};}
   if(D&&D.ok)ensureG();
   render();
   if(D&&D.ok&&D.status==='OPEN'&&D.saved>0&&polls<4){polls++;setTimeout(load,4000);}
